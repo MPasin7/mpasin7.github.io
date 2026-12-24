@@ -1,0 +1,20 @@
+#marcas{scroll-margin-top:22px;padding:24px 0 clamp(36px,4vw,72px);background:var(--base)}
+#titulo-marcas{display:flex;align-items:center;justify-content:center;gap:.23em;font:700 clamp(19px,2vw,32px)/1.2 DM,Arial,sans-serif;letter-spacing:-.04em}
+#titulo-marcas span{color:var(--rosa)}
+#titulo-marcas:before,#titulo-marcas:after{content:"";height:1px;background:var(--linha);flex:1;margin-inline:clamp(6px,2vw,34px)}
+.vitrine{width:min(100%,1680px);margin:clamp(23px,2.4vw,42px) auto 0;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
+.vitrine:active{cursor:grabbing}
+.vitrine:focus-visible{outline-offset:-3px}
+.esteira,.esteira ul{display:flex;width:max-content;list-style:none;align-items:center}
+.esteira ul{flex:none}
+.esteira li{width:calc(var(--w) * 1px + clamp(56px,5vw,92px));height:102px;display:grid;place-items:center}
+.esteira canvas{display:block;width:calc(var(--w)*1px);height:auto;filter:grayscale(1) brightness(1.32);transition:filter .32s}
+.esteira li:is(:hover,:active) canvas{filter:none}
+@media(max-width:760px){
+ #titulo-marcas{font-size:clamp(16px,5vw,23px)}
+ .esteira li{height:84px;width:calc(var(--w)*.82px + 45px)}
+ .esteira canvas{width:calc(var(--w)*.82px)}
+ .vitrine{mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.esteira canvas{transition:none}}
+.esteira .oke:not(:hover):not(:active) canvas{filter:grayscale(1) brightness(2.02)}
