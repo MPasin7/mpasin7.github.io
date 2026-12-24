@@ -1,6 +1,6 @@
 /* D+ v52 — um sistema gráfico único, com variações para cada fundo.
    As curvas ficam fora do fluxo e abaixo de todo o conteúdo. */
-:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos,.rodape){
+:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos){
   position:relative;
   isolation:isolate;
   --onda-arte:url(assets/tracos.svg);
@@ -15,8 +15,8 @@
   --onda-mascara:linear-gradient(270deg,#000 5%,#000b 44%,transparent 100%);
   --onda-mascara-2:linear-gradient(90deg,#000 0%,#000b 39%,transparent 100%);
 }
-:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos,.rodape)::before,
-:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos,.rodape)::after{
+:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos)::before,
+:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos)::after{
   content:"";
   display:block;
   position:absolute;
@@ -30,12 +30,12 @@
   animation:none;
   transition:none;
 }
-:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos,.rodape)::before{
+:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos)::before{
   top:var(--onda-topo);
   right:var(--onda-margem);
   mask-image:var(--onda-mascara);
 }
-:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos,.rodape)::after{
+:is(#solucoes,#trabalhos,#marcas,#agencia,#processo,#desafio,#duvidas,#depoimentos)::after{
   bottom:var(--onda-fundo);
   left:var(--onda-margem);
   background-image:var(--onda-secundaria);
@@ -113,13 +113,7 @@
 #duvidas::before{top:auto;bottom:0}
 #duvidas::after{bottom:auto;top:0}
 
-/* Assinatura discreta no último bloco; abertura e contato mantêm a arte original. */
-.rodape{
-  --onda-largura:min(40%,520px);
-  --onda-altura:100%;
-  --onda-opacidade:.20;
-  --onda-opacidade-2:.17;
-}
+/* Abertura e contato mantêm a arte original; rodapé sem ondas. */
 @media(max-width:760px),(max-width:960px) and (orientation:landscape) and (max-height:510px){
   :is(#solucoes,#trabalhos,#agencia,#processo,#desafio,#duvidas,#depoimentos){
     --onda-largura:min(87vw,590px);
@@ -133,7 +127,6 @@
   #desafio{--onda-opacidade:.31;--onda-opacidade-2:.20}
   #processo{--onda-opacidade:.24;--onda-opacidade-2:.15}
   #duvidas{--onda-opacidade:.30;--onda-opacidade-2:.15}
-  .rodape{--onda-largura:55%;--onda-opacidade:.12;--onda-opacidade-2:.10}
   .fundo-marca::before{animation:none;translate:none;scale:none}
 }
 @media(prefers-reduced-motion:reduce){
